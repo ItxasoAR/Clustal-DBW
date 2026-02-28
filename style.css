@@ -8,30 +8,24 @@ body{
 .container{
   max-width: 1000px;
   margin: 0 auto;
-  padding: 28px 18px;
+  padding: 26px 18px;
 }
 h1{ margin: 0 0 10px 0; }
+h2{ margin: 0 0 8px 0; font-size: 16px; }
 .muted{ opacity: 0.8; line-height: 1.4; }
+.small{ font-size: 12px; }
 
-.grid{
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 14px;
-}
-@media (max-width: 900px){
-  .grid{ grid-template-columns: 1fr; }
-}
 .card{
+  margin-top: 14px;
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 14px;
   padding: 14px;
   background: rgba(255,255,255,0.04);
 }
-.card h2{ margin: 0 0 8px 0; font-size: 16px; }
+
 textarea{
   width: 100%;
-  min-height: 120px;
+  min-height: 150px;
   padding: 10px;
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.12);
@@ -39,23 +33,31 @@ textarea{
   color: #fff;
   resize: vertical;
 }
-input[type="file"]{ margin-top: 8px; }
 
 .options{
   margin-top: 14px;
   display:flex;
   gap: 14px;
-  align-items: center;
   flex-wrap: wrap;
 }
+
+.opt{
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255,255,255,0.03);
+  min-width: 260px;
+}
+
 select{
+  width: 100%;
+  margin-top: 6px;
   padding: 8px 10px;
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.12);
   background: rgba(0,0,0,0.35);
   color: #fff;
 }
-.checkbox{ display:flex; gap: 8px; align-items:center; opacity: 0.9; }
 
 .actions{
   margin-top: 14px;
@@ -63,6 +65,7 @@ select{
   gap: 10px;
   flex-wrap: wrap;
 }
+
 button, .btn{
   background: #ffffff;
   color: #0b0b10;
@@ -79,6 +82,7 @@ button, .btn{
   color: #fff;
   border: 1px solid rgba(255,255,255,0.22);
 }
+
 .output{
   margin-top: 16px;
   padding: 14px;
@@ -88,14 +92,18 @@ button, .btn{
   overflow:auto;
   white-space: pre;
 }
+
 .alert{
   margin-top: 12px;
   padding: 12px;
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.14);
+  white-space: pre-wrap;
 }
-.alert.error{ background: rgba(255, 0, 0, 0.10); }
+.alert.error{ background: rgba(255, 0, 0, 0.12); }
 .alert.warn{ background: rgba(255, 200, 0, 0.10); }
+.alert.note{ background: rgba(0, 160, 255, 0.10); }
+
 .badge{
   display:inline-block;
   padding: 4px 10px;
@@ -104,4 +112,5 @@ button, .btn{
   margin-right: 8px;
   opacity: 0.9;
 }
+
 footer{ margin-top: 18px; opacity: 0.7; font-size: 12px; }

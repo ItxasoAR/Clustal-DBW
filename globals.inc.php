@@ -1,23 +1,19 @@
 <?php
 // globals.inc.php
 
-// --- Paths (relative to this folder) ---
 $BASE_DIR = __DIR__;
-$TMP_DIR = $BASE_DIR . "/tmp";
-$DL_DIR  = $BASE_DIR . "/downloads";
+$TMP_DIR  = $BASE_DIR . "/tmp";
+$DL_DIR   = $BASE_DIR . "/downloads";
 
-// Ensure dirs exist
 if (!is_dir($TMP_DIR)) { mkdir($TMP_DIR, 0775, true); }
 if (!is_dir($DL_DIR))  { mkdir($DL_DIR, 0775, true); }
 
-// --- Clustal Omega executable ---
-// Option A: if clustalo is in PATH
-$CLUSTALO = "clustalo";
+// Executables (change to absolute paths if needed)
+$CLUSTALO = "clustalo";   // e.g. "/usr/bin/clustalo"
 
-// Option B: absolute path (uncomment and set if needed)
-// $CLUSTALO = "/home/youruser/bin/clustalo";
+$ALLOWED_PROGRAMS = ["clustalo"];
 
-// Allowed output formats (keep simple)
+// Output formats for Clustal Omega
 $ALLOWED_OUTFMT = [
   "clu"    => "Clustal",
   "fasta"  => "FASTA",
@@ -25,3 +21,4 @@ $ALLOWED_OUTFMT = [
   "phylip" => "PHYLIP",
   "vienna" => "Vienna"
 ];
+

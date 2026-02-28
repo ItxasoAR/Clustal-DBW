@@ -7,7 +7,7 @@ if (!isset($_GET["file"])) {
   exit;
 }
 
-$file = basename($_GET["file"]); // prevent path traversal
+$file = basename($_GET["file"]);
 $path = $DL_DIR . "/" . $file;
 
 if (!file_exists($path)) {
