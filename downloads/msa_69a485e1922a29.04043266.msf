@@ -1,0 +1,33 @@
+!!AA_MULTIPLE_ALIGNMENT 1.0
+ squid.msf  MSF: 226  Type: P  March 01, 2026 19:30  Check: 2604  ..
+
+ Name: 3JSY_1_Chains  Len:    226  Check: 6504  Weight: -1.00
+ Name: 1ZAV_2_Chains  Len:    226  Check: 5514  Weight: -1.00
+ Name: 1ZAV_1_Chain   Len:    226  Check:  586  Weight: -1.00
+
+//
+
+               1                                                   50
+3JSY_1_Chains  ~MAP..WKIE EVKTLKGLIK SKPVVAIVDM MDVPAPQLQE IRDKIR....
+1ZAV_2_Chains  ~~~~~~~~~~ ~~~~~~~~~~ ~~~~~~~~~~ ~~~~~~~~~~ ~~~~~~~~~~
+1ZAV_1_Chain   VMLTRQQKEL IVKEMSEIFK KTSLILFADF LGFTVADLTE LRSRLREKYG
+
+               51                                                 100
+3JSY_1_Chains  DKVKLRMSRN TLIIRALKEA AEELNNPKLA ELANYVERGA .AILVTDMNP
+1ZAV_2_Chains  ~~~~~~~~~~ ~MTIDEIIEA IEKLTVSELA ELVKKLEDK. ..........
+1ZAV_1_Chain   DGARFRVVKN TLLNLALKNA EYE....... GYEEFLKGPT AVLYVTEGDP
+
+               101                                                150
+3JSY_1_Chains  FKL....YKL LEENKS.PAP VRGGQIAPCD IKVEKGSTGM PPGPFLGELK
+1ZAV_2_Chains  .......... .......... .......... .......... ..........
+1ZAV_1_Chain   VEAVKIIYNF YKDKKADLSR LKGGFLEGKK FTAEEV.... ..........
+
+               151                                                200
+3JSY_1_Chains  SVGIPAAIEK GKIAIKEDKV VVKKGEVVSP KLAAVLDRLG IKPIKVGLNI
+1ZAV_2_Chains  .......... .......... .......... ........FG ~~~~~~~~~~
+1ZAV_1_Chain   .......ENI AKLPSKEELY AMLVGRVKAP ITGLVFALSG I.........
+
+               201                      226
+3JSY_1_Chains  LAVYEDGIIY TPDVLKVDEE KLLADI
+1ZAV_2_Chains  ~~~~~~~~~~ ~~~~~~~~~~ ~~~~~~
+1ZAV_1_Chain   ....LRNLVY VLNAIKEKKS E~~~~~

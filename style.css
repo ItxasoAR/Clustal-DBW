@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 body{
   margin:0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
   background: #0b0b10;
   color: #f3f3f7;
 }
@@ -62,6 +62,7 @@ select{
 .actions{
   margin-top: 14px;
   display:flex;
+  justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
 }
@@ -113,4 +114,58 @@ button, .btn{
   opacity: 0.9;
 }
 
-footer{ margin-top: 18px; opacity: 0.7; font-size: 12px; }
+footer{ margin-top: 18px; opacity: 0.7; font-size: 12px;  text-align: center }
+
+/* ====== Spacing between the form "cards" / boxes ====== */
+
+/* If you have a wrapper for each block, use gap */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;           /* separation between boxes */
+}
+
+/* Safety: if boxes are direct children of the form */
+form > .box,
+form > .card,
+form > fieldset,
+form > section {
+  margin-bottom: 18px;
+}
+
+/* Optional: ensure last one doesn't add extra space */
+form > .box:last-child,
+form > .card:last-child,
+form > fieldset:last-child,
+form > section:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Side pattern */
+.side{
+  position: fixed;
+  top: 0; bottom: 0;
+  width: 140px;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image: url("/img/pattern.png"); /* tu imagen */
+  background-repeat: repeat;
+  background-size: 260px auto;
+  animation: sideMove 50s linear infinite; /* velocidad */
+  z-index: 0;
+}
+
+.side-left{ left: 0; }
+.side-right{ right: 0; transform: scaleX(-1); }
+
+@keyframes sideMove{
+  from { background-position: 0 0; }
+  to   { background-position: 0 900px; } /* cuánto “baja” */
+}
+
+/* tu contenido encima */
+.page, #main, main { position: relative; z-index: 1; }
+
+/* móvil */
+@media (max-width: 980px){ .side{ display:none; } }

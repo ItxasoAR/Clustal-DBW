@@ -240,11 +240,12 @@ $dl_path = $DL_DIR . "/" . $dl_name;
 </head>
 <body>
 <div class="container">
+  <div class="side side-left" aria-hidden="true"></div>
+  <div class="side side-right" aria-hidden="true"></div>
 
   <h1>Result</h1>
 
   <div class="meta">
-    <span class="badge">Program: <?= h($program) ?></span>
     <span class="badge">Sequences: <?= h((string)$nseq) ?></span>
     <span class="badge">Format: <?= h($outfmt) ?></span>
   </div>
