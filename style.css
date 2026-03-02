@@ -168,4 +168,42 @@ form > section:last-child {
 .page, #main, main { position: relative; z-index: 1; }
 
 /* móvil */
-@media (max-width: 980px){ .side{ display:none; } }
+@media (max-width: 980px){
+  .side{ display:block; }
+}
+
+/* Base side styling */
+.side{
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 140px;
+  background-image: url("img/pattern.png");
+  background-repeat: repeat;
+  background-size: 220px auto;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;          /* ya no hace falta 9999 */
+}
+
+/* Left side */
+.side-left{
+  left: 0;
+}
+
+/* Right side */
+.side-right{
+  right: 0;
+  transform: scaleX(-1); /* espejo para simetría (opcional) */
+}
+
+/* Make sure your content is above the sides */
+.container, main, .page{
+  position: relative;
+  z-index: 1;
+}
+
+/* Hide on small screens (optional) */
+@media (max-width: 980px){
+  .side{ display: none; }
+}

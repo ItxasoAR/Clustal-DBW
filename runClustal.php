@@ -80,26 +80,19 @@ function fetch_pdb_fasta($id){
   return http_get($url);
 }
 
-function program_exists($exe){
-  // Try "command -v"
-  $cmd = "command -v " . escapeshellarg($exe) . " 2>/dev/null";
-  $out = [];
-  $ret = 0;
-  exec($cmd, $out, $ret);
-  return ($ret === 0 && !empty($out));
-}
 
 function run_clustalo($exe, $infile, $outfile, $outfmt){
   $cmd = escapeshellcmd($exe)
       . " -i " . escapeshellarg($infile)
       . " -o " . escapeshellarg($outfile)
-      . " --outfmt=" . escapeshellarg($outfmt)
+      . " --outfmt=" . $outfmt
       . " --force";
   $lines = [];
   $ret = 0;
   exec($cmd . " 2>&1", $lines, $ret);
   return [$ret, implode("\n", $lines)];
 }
+
 
 // ---------------- Read form ----------------
 $input_text = isset($_POST["input_text"]) ? trim($_POST["input_text"]) : "";
@@ -198,9 +191,9 @@ if (@file_put_contents($infile, $final_fasta) === false) {
 // ---------------- Execute program ----------------
 if ($program === "clustalo") {
   // Check clustalo exists
-  if (!program_exists($CLUSTALO)) {
+  if (!is_string($CLUSTALO) || $CLUSTALO === "" || !is_executable($CLUSTALO)) {
     @unlink($infile);
-    redirect_error("Clustal Omega not found on server (clustalo). Install it or set absolute path in globals.inc.php.");
+    redirect_error("Clustal Omega not executable. Check CLUSTALO path in globals.inc.php (must be absolute) and permissions.");
   }
   [$ret, $log] = run_clustalo($CLUSTALO, $infile, $outfile, $outfmt);
 } 
